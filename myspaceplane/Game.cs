@@ -8,15 +8,17 @@ using myspaceplane.Properties;
 
 
 namespace myspaceplane
-{/// <summary>
-/// 游戏类
-/// </summary>
+{
+    /// <summary>
+    /// 游戏类
+    /// </summary>
     internal class Game
-    {/// <summary>
-     /// 绘制当前游戏的场景
-     /// </summary>
-     /// <param name="g">绘制句柄</param>
-     /// <param name="size">游戏区域的尺寸</param>
+    {
+        /// <summary>
+        /// 绘制当前游戏的场景
+        /// </summary>
+        /// <param name="g">绘制句柄</param>
+        /// <param name="size">游戏区域的尺寸</param>
         public void Draw(Graphics g, Size size)
         {//画背景
             Rectangle rec = new Rectangle(new Point(0, 0), size);
