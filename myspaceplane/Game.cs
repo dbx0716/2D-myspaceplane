@@ -36,7 +36,7 @@ namespace myspaceplane
        
         private Point GetLocation()
         {
-            _plane = new Plane(GameWidth, GameHeight);       
+               
            int bulletX=_plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
            int bulletY = _plane.Rectangle.Y - 25;
             bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 20));
@@ -57,7 +57,10 @@ namespace myspaceplane
         }
         private void Timer_Elapsed( object sender,System.Timers.ElapsedEventArgs e)
         {
-            bullet.Move(new Size(GameWidth, GameHeight));
+            foreach (var bullet in Bullets)
+            {
+                bullet.Move(new Size(GameWidth, GameHeight));
+            }
             gameChanged();
         }
         /// <summary>
@@ -72,21 +75,21 @@ namespace myspaceplane
             Graphics _g = Graphics.FromImage(img);
             Rectangle rec = new Rectangle(new Point(0, 0), new Size(GameWidth, GameHeight));
             _g.DrawImage(Resources.bg, rec);
-            _plane.Draw(_g);           
-            g.DrawImage(img, new Rectangle(new Point(0, 0), size));         
+            _plane.Draw(_g);                               
             foreach (var bullet in Bullets)
             {            
                     bullet.Draw(_g);                          
-            }          
+            }
+            g.DrawImage(img, new Rectangle(new Point(0, 0), size));
         }
         public void KeyDown(string key)
         {
             if (key == "Space")
-            {               
+            {
                 Bullet bullet = new Bullet(new Rectangle(GetLocation(), new Size(25, 20)));
                 Bullets.Add(bullet);
-            }          
-                _plane.KeyDown(key);                          
+            }
+             _plane.KeyDown(key);                        
         }
     }
 }

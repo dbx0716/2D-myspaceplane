@@ -18,7 +18,10 @@ namespace myspaceplane
         }
         private void Game_gameChanged()
         {
-            throw new NotImplementedException();
+            if (_game != null)
+            {
+                gameArea.Invalidate();
+            }
         }
         private void gameArea_Paint(object sender, PaintEventArgs e)
         {

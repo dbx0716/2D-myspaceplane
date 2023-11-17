@@ -18,7 +18,7 @@ namespace myspaceplane
         public Bullet(Rectangle rec)
         {
             Rectangle = rec;
-            speedX = -20; speedY = -20;
+            speedX = 0; speedY = -20;
         }
         public void Draw(Graphics g)
         {
