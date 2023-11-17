@@ -6,7 +6,7 @@ namespace myspaceplane
 {
     public partial class FormMain : Form
     {
-        private Game _game;
+        private Game? _game;
         public FormMain()
         {
             InitializeComponent();
@@ -14,6 +14,11 @@ namespace myspaceplane
         private void FormMain_Load(object sender, EventArgs e)
         {//初始化游戏类
             _game = new Game();
+            _game.gameChanged += Game_gameChanged;
+        }
+        private void Game_gameChanged()
+        {
+            throw new NotImplementedException();
         }
         private void gameArea_Paint(object sender, PaintEventArgs e)
         {

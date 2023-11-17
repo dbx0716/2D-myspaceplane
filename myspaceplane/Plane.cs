@@ -10,7 +10,8 @@ namespace myspaceplane
     internal class Plane
     {
         public Rectangle Rectangle { get; set; }
-        private const int Step = 10;
+        //控制飞机的速度
+        private const int Step = 12;
         private const int PlaneWidth = 100;
         private const int PlaneHeight = 50;
         private int _gameWidth;
@@ -19,7 +20,7 @@ namespace myspaceplane
         {
             _gameWidth = gameWidth;
             _gameHeight = gameHeight;
-            Rectangle = new Rectangle((_gameWidth - PlaneWidth) / 2, 500, PlaneWidth, 50);
+            Rectangle = new Rectangle((_gameWidth - PlaneWidth) / 2, 600, PlaneWidth, PlaneHeight );
         }
         public void Draw(Graphics g)
         {                   

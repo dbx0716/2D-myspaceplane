@@ -62,6 +62,7 @@
             KeyPreview = true;
             Name = "FormMain";
             Padding = new Padding(20);
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FormMain";
             Load += FormMain_Load;
             KeyDown += FormMain_KeyDown;
