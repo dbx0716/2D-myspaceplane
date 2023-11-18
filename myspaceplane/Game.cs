@@ -10,6 +10,7 @@ using System.Data;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using System.Drawing.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace myspaceplane
 {
@@ -18,48 +19,107 @@ namespace myspaceplane
     /// </summary>
     internal class Game
     {
+        //定义图片大小
         private const int GameWidth = 1000;
         private const int GameHeight = 700;
-        
         //初始化飞机
         private Plane _plane;
         //初始化子弹
         private Bullet bullet;
+        //初始化敌人
+        private Enemy _enemy;
+        //自义定子弹属性
         private List<Bullet> Bullets { get; set; }
-        private Point[] _bulletPoints;
-        
+        //自义定敌人属性
+        private List<Enemy> Enemies { get; set; }
+        //自义定时钟属性
         private System.Timers.Timer Timer { get; set; }
+        //初始化子弹集合
+        private Point[] _bulletPoints;
+        //初始化敌人集合
+        private Point[] _enemyPoints;    
         //定义委托
         public delegate void GameChanged();
         //定义事件
         public event GameChanged gameChanged;
-       
-        private Point GetLocation()
+        //初始化子弹上一次发射的时间
+        private DateTime lastBulletTime;
+        //初始化敌人上一次出现的时间
+        private DateTime lastEnemyTime;
+        //设置背景图的位置
+        private int backgroundY = 0;     
+        private Point GetBulletLocation()
         {
-               
-           int bulletX=_plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
-           int bulletY = _plane.Rectangle.Y - 25;
+            //子弹出现的位置在飞机的上方的函数
+            int bulletX = _plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
+            int bulletY = _plane.Rectangle.Y - 25;
             bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 20));
-            return new Point(bulletX, bulletY);          
-        }                  
+            return new Point(bulletX, bulletY);
+        }
+        private Point GetEnemyLocation()
+        {
+            //随机在顶部产生敌人的函数
+            int enemyX = new Random().Next(0, GameWidth - 20);
+            int enemyY = 0;
+            return new Point(enemyX, enemyY);
+        }
         public Game()
-        { 
+        {
             _plane = new Plane(GameWidth, GameHeight);
-            _bulletPoints = new Point[] 
+            //初始化敌人位置
+            _enemyPoints = new Point[]
             {
-             GetLocation()
-             };    
-            Bullets=new List<Bullet>();
-          
-            Timer=new System.Timers.Timer();
+              GetEnemyLocation()
+             };
+            //初始化子弹位置
+            _bulletPoints = new Point[]
+            {
+             GetBulletLocation()
+             };
+            Bullets = new List<Bullet>();
+            Enemies = new List<Enemy>();
+            //初始化时钟
+            Timer = new System.Timers.Timer();
             Timer.Elapsed += Timer_Elapsed;
             Timer.Start();
+
         }
-        private void Timer_Elapsed( object sender,System.Timers.ElapsedEventArgs e)
+        private void Timer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            List<Bullet> bulletsBack = new List<Bullet>();
+            List<Enemy> enemiesBack = new List<Enemy>();
+            //保证两秒生成一个敌人
+            if ((DateTime.Now - lastEnemyTime).TotalSeconds >= 2)
+            {
+                Enemy _enemy = new Enemy(new Rectangle(GetEnemyLocation(), new Size(20, 25)));
+                Enemies.Add(_enemy);
+                lastEnemyTime = DateTime.Now;
+            }
+            // 子弹底部超出边界时回收
             foreach (var bullet in Bullets)
             {
                 bullet.Move(new Size(GameWidth, GameHeight));
+                if (bullet.Rectangle.Bottom < 0)
+                {                    
+                    bulletsBack.Add(bullet);
+                }
+            }
+            foreach (var bulletBack in bulletsBack)
+            {
+                Bullets.Remove(bulletBack);
+            }
+            // 敌人顶部超出边界时回收
+            foreach (var _enemy in Enemies)
+            {
+                _enemy.Move(new Size(GameWidth, GameHeight));
+                if (_enemy.Rectangle.Top>700)
+                {                    
+                    enemiesBack.Add(_enemy);
+                }
+            }           
+            foreach (var enemyBack in enemiesBack)
+            {
+                Enemies.Remove(enemyBack);
             }
             gameChanged();
         }
@@ -73,23 +133,50 @@ namespace myspaceplane
             //定义空白图
             Image img = new Bitmap(GameWidth, GameHeight);
             Graphics _g = Graphics.FromImage(img);
-            Rectangle rec = new Rectangle(new Point(0, 0), new Size(GameWidth, GameHeight));
-            _g.DrawImage(Resources.bg, rec);
-            _plane.Draw(_g);                               
-            foreach (var bullet in Bullets)
-            {            
-                    bullet.Draw(_g);                          
+            //设置背景图移动速度
+            backgroundY += 3;
+            //把图片循环
+            if (backgroundY >= GameHeight)
+            {
+                backgroundY = 0;
             }
+            //把两张图连在一起
+            Rectangle rec1 = new Rectangle(new Point(0, backgroundY), new Size(GameWidth, GameHeight));
+            Rectangle rec2 = new Rectangle(new Point(0, backgroundY - GameHeight), new Size(GameWidth, GameHeight));
+            //画背景
+            _g.DrawImage(Resources.bg, rec1);
+            _g.DrawImage(Resources.bg, rec2);
+            //画飞机
+            _plane.Draw(_g);
+            //画敌人
+            foreach (var _enemy in Enemies)
+            {
+                _enemy.Draw(_g);
+            }
+            //画子弹
+            foreach (var bullet in Bullets)
+            {
+                bullet.Draw(_g);
+            }
+            //画到主图上
             g.DrawImage(img, new Rectangle(new Point(0, 0), size));
         }
         public void KeyDown(string key)
         {
             if (key == "Space")
             {
-                Bullet bullet = new Bullet(new Rectangle(GetLocation(), new Size(25, 20)));
-                Bullets.Add(bullet);
+                //按下"Space"发射子弹
+                if ((DateTime.Now - lastBulletTime).TotalSeconds >= 1)
+                {
+                    //保证一秒内只能发射一颗bullet避免卡bug
+                    Bullet bullet = new Bullet(new Rectangle(GetBulletLocation(), new Size(25, 20)));
+                    Bullets.Add(bullet);
+                    // 更新上次发射子弹的时间为后面这次发射子弹的时间
+                    lastBulletTime = DateTime.Now;
+                }
             }
-             _plane.KeyDown(key);                        
+            //按"A""W""S""D"控制飞机移动
+            _plane.KeyDown(key);
         }
     }
 }

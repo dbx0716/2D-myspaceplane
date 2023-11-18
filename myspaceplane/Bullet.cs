@@ -12,34 +12,26 @@ namespace myspaceplane
 /// </summary>
     internal class Bullet
     {
-        public Rectangle Rectangle { get; set; }
-        private int speedX;
-        private int speedY;
+        public Rectangle Rectangle { get; set; }  
+        //初始化子弹垂直方向上速度
+        private int bulletspeedY;
         public Bullet(Rectangle rec)
         {
             Rectangle = rec;
-            speedX = 0; speedY = -20;
+            //设置子弹垂直方向上的速度
+             bulletspeedY = -30;
         }
         public void Draw(Graphics g)
         {
+            //得到子弹的图
             g.DrawImage(Properties.Resources.bullet, Rectangle);
         }
         public void Move(Size size)
         {
-            this.Rectangle = new Rectangle(this.Rectangle.X + speedX,
-       this.Rectangle.Y + speedY, Rectangle.Width, Rectangle.Height);
-            if (this.Rectangle.X < 0)
-            {
-                this.Rectangle = new Rectangle(0,
-    this.Rectangle.Y + speedY, Rectangle.Width, Rectangle.Height);
-                speedX *= -1;
-            }
-            if (this.Rectangle.X + this.Rectangle.Width > size.Width)
-            {
-                this.Rectangle = new Rectangle(size.Width-this.Rectangle.Width,
-    this.Rectangle.Y + speedY, Rectangle.Width, Rectangle.Height);
-                speedX *= -1;
-            }
+            //子弹移动的函数
+            this.Rectangle = new Rectangle(this.Rectangle.X ,
+       this.Rectangle.Y + bulletspeedY, Rectangle.Width, Rectangle.Height);                   
     }
+       
     }
 }

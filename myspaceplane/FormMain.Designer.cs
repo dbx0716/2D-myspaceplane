@@ -35,6 +35,7 @@
             // gameArea
             // 
             gameArea.BackColor = Color.FromArgb(255, 192, 192);
+            gameArea.BackgroundImage = Properties.Resources.bg;
             gameArea.Dock = DockStyle.Fill;
             gameArea.Location = new Point(20, 20);
             gameArea.Name = "gameArea";
