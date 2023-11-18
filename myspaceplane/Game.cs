@@ -82,7 +82,6 @@ namespace myspaceplane
             Timer = new System.Timers.Timer();
             Timer.Elapsed += Timer_Elapsed;
             Timer.Start();
-
         }
         private void Timer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
