@@ -62,8 +62,8 @@ namespace myspaceplane
                     newY = _gameHeight - PlaneHeight;
             }
             Rectangle = new Rectangle(newX, newY,
-                Rectangle.Width,
-                Rectangle.Height);
+                PlaneWidth,
+                PlaneHeight);
         }
     }
 }

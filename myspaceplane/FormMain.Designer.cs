@@ -30,16 +30,17 @@
         {
             gameArea = new UserControlnoBlink();
             panelRight = new Panel();
+            lblMessage = new Label();
+            panelRight.SuspendLayout();
             SuspendLayout();
             // 
             // gameArea
             // 
-            gameArea.BackColor = Color.FromArgb(255, 192, 192);
-            gameArea.BackgroundImage = Properties.Resources.bg;
+            gameArea.BackColor = Color.FromArgb(255, 224, 192);
             gameArea.Dock = DockStyle.Fill;
             gameArea.Location = new Point(20, 20);
             gameArea.Name = "gameArea";
-            gameArea.Size = new Size(690, 607);
+            gameArea.Size = new Size(533, 607);
             gameArea.TabIndex = 0;
             gameArea.Load += FormMain_Load;
             gameArea.Paint += gameArea_Paint;
@@ -47,19 +48,29 @@
             // panelRight
             // 
             panelRight.BackColor = Color.FromArgb(255, 192, 192);
+            panelRight.Controls.Add(lblMessage);
             panelRight.Dock = DockStyle.Right;
             panelRight.Location = new Point(553, 20);
             panelRight.Name = "panelRight";
             panelRight.Size = new Size(157, 607);
             panelRight.TabIndex = 1;
             // 
+            // lblMessage
+            // 
+            lblMessage.AutoSize = true;
+            lblMessage.Location = new Point(29, 50);
+            lblMessage.Name = "lblMessage";
+            lblMessage.Size = new Size(92, 20);
+            lblMessage.TabIndex = 0;
+            lblMessage.Text = "lblMessage";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(730, 647);
-            Controls.Add(panelRight);
             Controls.Add(gameArea);
+            Controls.Add(panelRight);
             KeyPreview = true;
             Name = "FormMain";
             Padding = new Padding(20);
@@ -67,6 +78,8 @@
             Text = "FormMain";
             Load += FormMain_Load;
             KeyDown += FormMain_KeyDown;
+            panelRight.ResumeLayout(false);
+            panelRight.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -74,5 +87,6 @@
 
         private UserControlnoBlink gameArea;
         private Panel panelRight;
+        private Label lblMessage;
     }
 }
