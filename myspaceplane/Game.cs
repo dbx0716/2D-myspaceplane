@@ -48,6 +48,8 @@ namespace myspaceplane
         private DateTime lastEnemyTime;
         //设置背景图的位置
         private int backgroundY = 0;     
+              
+        
         private Point GetBulletLocation()
         {
             //子弹出现的位置在飞机的上方的函数
@@ -101,25 +103,41 @@ namespace myspaceplane
                 if (bullet.Rectangle.Bottom < 0)
                 {                    
                     bulletsBack.Add(bullet);
+                } 
+                if (bullet.Rectangle.IntersectsWith(_enemy.Rectangle))
+                {
+                    //子弹和敌人相撞时回收
+                    bulletsBack.Add(bullet);
                 }
-            }
+            } 
             foreach (var bulletBack in bulletsBack)
             {
                 Bullets.Remove(bulletBack);
-            }
-            // 敌人顶部超出边界时回收
+            }          
             foreach (var _enemy in Enemies)
             {
                 _enemy.Move(new Size(GameWidth, GameHeight));
                 if (_enemy.Rectangle.Top>700)
-                {                    
+                {
+                    // 敌人顶部超出边界时回收
+                    enemiesBack.Add(_enemy);
+                }
+                if (bullet.Rectangle.IntersectsWith(_enemy.Rectangle))
+                {
+                    //子弹和敌人相撞时回收
+                    enemiesBack.Add(_enemy);
+                }
+                if (bullet.Rectangle.IntersectsWith(_plane.Rectangle))
+                {
+                    //飞机和敌人相撞时回收
                     enemiesBack.Add(_enemy);
                 }
             }           
             foreach (var enemyBack in enemiesBack)
             {
                 Enemies.Remove(enemyBack);
-            }
+            }           
+            //通知form游戏改变了
             gameChanged();
         }
         /// <summary>
