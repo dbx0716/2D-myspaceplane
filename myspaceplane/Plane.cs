@@ -11,7 +11,7 @@ namespace myspaceplane
     {
         public Rectangle Rectangle { get; set; }
         //设置飞机的速度
-        private const int Step = 8;
+        private const int Step = 12;
         private const int PlaneWidth = 100;
         private const int PlaneHeight = 50;
         private int _gameWidth;

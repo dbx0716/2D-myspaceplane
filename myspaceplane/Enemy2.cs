@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace myspaceplane
+{
+    internal class Enemy2 : Enemy
+    {
+
+        public Enemy2(Rectangle rec) : base(rec)
+        {
+
+        }
+        public override void Draw(Graphics g)
+        {
+            //得到敌人的图
+            g.DrawImage(Properties.Resources.enemy2, Rectangle);
+        }
+    }
+}
+

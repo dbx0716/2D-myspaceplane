@@ -17,12 +17,13 @@ namespace myspaceplane
             //设置垂直方向上的速度
             enemyspeedY = 10;
         }
-        public void Draw(Graphics g)
+        public virtual void Draw(Graphics g)
         {
-            //得到敌人的图
-            g.DrawImage(Properties.Resources.enemy, Rectangle);
+            g.DrawImage(Properties.Resources.enemy1, Rectangle);
+            g.DrawImage(Properties.Resources.enemy2, Rectangle);
+            g.DrawImage(Properties.Resources.enemy3, Rectangle);
         }
-        public void Move(Size size)
+            public void Move(Size size)
         {
             //敌人移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X,

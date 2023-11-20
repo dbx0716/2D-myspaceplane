@@ -55,7 +55,7 @@ namespace myspaceplane
             //子弹出现的位置在飞机的上方的函数
             int bulletX = _plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
             int bulletY = _plane.Rectangle.Y - 25;
-            bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 20));
+            bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 30));
             return new Point(bulletX, bulletY);
         }
         private Point GetEnemyLocation()
@@ -93,7 +93,7 @@ namespace myspaceplane
             //保证两秒生成一个敌人
             if ((DateTime.Now - lastEnemyTime).TotalSeconds >= 2)
             {
-                Enemy _enemy = new Enemy(new Rectangle(GetEnemyLocation(), new Size(30, 25)));
+                Enemy _enemy = new Enemy(new Rectangle(GetEnemyLocation(), new Size(100, 60)));
                 Enemies.Add(_enemy);
                 lastEnemyTime = DateTime.Now;
             }
@@ -124,7 +124,7 @@ namespace myspaceplane
                 _enemy.Move(new Size(GameWidth, GameHeight));
                 if (_enemy.Rectangle.Top>700|| _enemy.Rectangle.IntersectsWith(_plane.Rectangle))
                 {
-                    // 敌人顶部超出边界时回收
+                    // 敌人顶部超出边界、和飞机相撞时回收
                     enemiesBack.Add(_enemy);
                 }                      
             }           
@@ -163,8 +163,10 @@ namespace myspaceplane
             _plane.Draw(_g);
             //画敌人
             foreach (var _enemy in Enemies)
-            {
-                _enemy.Draw(_g);
+            {              
+                    _enemy.Draw(_g);
+                
+
             }
             //画子弹
             foreach (var bullet in Bullets)
