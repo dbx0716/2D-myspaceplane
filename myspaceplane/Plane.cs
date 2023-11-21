@@ -12,21 +12,44 @@ namespace myspaceplane
         public Rectangle Rectangle { get; set; }
         //设置飞机的速度
         private const int Step = 12;
-        private const int PlaneWidth = 100;
-        private const int PlaneHeight = 50;
+        private const int PlaneWidth = 120;
+        private const int PlaneHeight = 55;
+        private const int MaxBloodLevel = 100;
         private int _gameWidth;
         private int _gameHeight;
+        public int BloodLevel { get; set; }
         public Plane(int gameWidth, int gameHeight)
         {
             //设置飞机位置的函数
             _gameWidth = gameWidth;
             _gameHeight = gameHeight;
             Rectangle = new Rectangle((_gameWidth - PlaneWidth) / 2, 600, PlaneWidth, PlaneHeight);
+            BloodLevel = MaxBloodLevel;
         }
         public void Draw(Graphics g)
         {
             //得到飞机的图
             g.DrawImage(Resources.plane, Rectangle);
+        }
+        public void DrawBloodLevel(Graphics g)
+        {   
+            //设置血条长宽
+            int BloodLevelWidth = (int)(Rectangle.Width * ((double)BloodLevel/ MaxBloodLevel));
+            int BloodLevelHeight = 10;
+            //设置血条的位置在飞机下方
+            int BloodLevelX = Rectangle.X;
+            int BloodLevelY = Rectangle.Y+60;
+            //设置血条颜色
+            g.FillRectangle(Brushes.Gray, Rectangle.X, BloodLevelY, Rectangle.Width, BloodLevelHeight);
+            g.FillRectangle(Brushes.Red, BloodLevelX, BloodLevelY, BloodLevelWidth, BloodLevelHeight);
+        }
+        public void DecreaseBloodLevel (int amount)
+        {
+            //飞机扣血函数
+            BloodLevel -= amount;
+            //控制血量不为负
+            if (BloodLevel < 0)
+                BloodLevel = 0;
         }
         /// <summary>
         /// 处理键盘

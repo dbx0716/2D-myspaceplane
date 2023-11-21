@@ -1,7 +1,3 @@
-
-using System.Numerics;
-using System.Windows.Forms;
-
 namespace myspaceplane
 {
     public partial class FormMain : Form
@@ -18,11 +14,12 @@ namespace myspaceplane
             _game.gameChanged += Game_gameChanged;
 
         }
-        private void Game_gameChanged(string message)
+        private void Game_gameChanged(string message1, string message2)
         {
             if (_game != null)
             {
-                this.lblMessage.Text = message;
+                this.lblMessage.Text = message1;
+                this.BloodLevellabel.Text = message2;
                 gameArea.Invalidate();
             }
         }
@@ -42,5 +39,7 @@ namespace myspaceplane
                 gameArea.Invalidate();
             }
         }
+
+
     }
 }

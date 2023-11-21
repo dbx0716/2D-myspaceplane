@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,7 +11,7 @@ namespace myspaceplane
     {
         public Enemy1(Rectangle rec) : base(rec)
         {
-            
+         
         }
         public override void Draw(Graphics g)
         {

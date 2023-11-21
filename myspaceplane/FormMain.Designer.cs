@@ -30,6 +30,7 @@
         {
             gameArea = new UserControlnoBlink();
             panelRight = new Panel();
+            BloodLevellabel = new Label();
             lblMessage = new Label();
             panelRight.SuspendLayout();
             SuspendLayout();
@@ -48,6 +49,7 @@
             // panelRight
             // 
             panelRight.BackColor = Color.FromArgb(255, 192, 192);
+            panelRight.Controls.Add(BloodLevellabel);
             panelRight.Controls.Add(lblMessage);
             panelRight.Dock = DockStyle.Right;
             panelRight.Location = new Point(553, 20);
@@ -55,14 +57,23 @@
             panelRight.Size = new Size(157, 607);
             panelRight.TabIndex = 1;
             // 
+            // BloodLevellabel
+            // 
+            BloodLevellabel.AutoSize = true;
+            BloodLevellabel.Location = new Point(6, 99);
+            BloodLevellabel.Name = "BloodLevellabel";
+            BloodLevellabel.Size = new Size(90, 20);
+            BloodLevellabel.TabIndex = 1;
+            BloodLevellabel.Text = "BloodLevel";
+            // 
             // lblMessage
             // 
             lblMessage.AutoSize = true;
-            lblMessage.Location = new Point(29, 50);
+            lblMessage.Location = new Point(6, 50);
             lblMessage.Name = "lblMessage";
-            lblMessage.Size = new Size(92, 20);
+            lblMessage.Size = new Size(109, 20);
             lblMessage.TabIndex = 0;
-            lblMessage.Text = "lblMessage";
+            lblMessage.Text = "BulletAmount";
             // 
             // FormMain
             // 
@@ -88,5 +99,6 @@
         private UserControlnoBlink gameArea;
         private Panel panelRight;
         private Label lblMessage;
+        private Label BloodLevellabel;
     }
 }

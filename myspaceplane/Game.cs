@@ -37,9 +37,9 @@ namespace myspaceplane
         //初始化子弹集合
         private Point[] _bulletPoints;
         //初始化敌人集合
-        private Point[] _enemyPoints;    
+        private Point[] _enemyPoints;
         //定义委托
-        public delegate void GameChanged(string message);
+        public delegate void GameChanged(string message1,string message2);
         //定义事件
         public event GameChanged gameChanged;
         //初始化子弹上一次发射的时间
@@ -47,15 +47,13 @@ namespace myspaceplane
         //初始化敌人上一次出现的时间
         private DateTime lastEnemyTime;
         //设置背景图的位置
-        private int backgroundY = 0;     
-              
-        
+        private int backgroundY = 0;
         private Point GetBulletLocation()
         {
             //子弹出现的位置在飞机的上方的函数
             int bulletX = _plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
             int bulletY = _plane.Rectangle.Y - 25;
-            bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 30));
+            bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 100));
             return new Point(bulletX, bulletY);
         }
         private Point GetEnemyLocation()
@@ -118,24 +116,25 @@ namespace myspaceplane
             foreach (var bulletBack in bulletsBack)
             {
                 Bullets.Remove(bulletBack);
-            }          
+            }
             foreach (var _enemy in Enemies)
             {
                 _enemy.Move(new Size(GameWidth, GameHeight));
-                if (_enemy.Rectangle.Top>700|| _enemy.Rectangle.IntersectsWith(_plane.Rectangle))
+                if (_enemy.Rectangle.Top > 700 || (_enemy.Rectangle.IntersectsWith(_plane.Rectangle)))
                 {
-                    // 敌人顶部超出边界、和飞机相撞时回收
+                    // 敌人顶部超出边界、和飞机相撞时回收,并且飞机扣血
                     enemiesBack.Add(_enemy);
-                }                      
-            }           
-            foreach (var enemyBack in enemiesBack)
-            {
-                Enemies.Remove(enemyBack);
-            }           
-            //通知form游戏改变了
-            gameChanged($"Bullets:{Bullets.Count}");
-            this.Timer.Start();
-        }
+                    _plane.DecreaseBloodLevel(10);
+                }
+                foreach (var enemyBack in enemiesBack)
+                {
+                    Enemies.Remove(enemyBack);
+                }
+                //通知form游戏改变了
+                gameChanged($"Bullets:{Bullets.Count}", $"BloodLevel: {_plane.BloodLevel}");
+                this.Timer.Start();
+            }
+        }      
         /// <summary>
         /// 绘制当前游戏的场景
         /// </summary>
@@ -155,18 +154,17 @@ namespace myspaceplane
             }
             //把两张图连在一起
             Rectangle rec1 = new Rectangle(new Point(0, backgroundY), new Size(GameWidth, GameHeight));
-            Rectangle rec2 = new Rectangle(new Point(0, backgroundY - GameHeight+10), new Size(GameWidth, GameHeight));
+            Rectangle rec2 = new Rectangle(new Point(0, backgroundY - GameHeight + 10), new Size(GameWidth, GameHeight));
             //画背景
             _g.DrawImage(Resources.bg, rec1);
             _g.DrawImage(Resources.bg, rec2);
             //画飞机
             _plane.Draw(_g);
+            _plane.DrawBloodLevel(_g);
             //画敌人
             foreach (var _enemy in Enemies)
-            {              
-                    _enemy.Draw(_g);
-                
-
+            {
+                _enemy.Draw(_g);
             }
             //画子弹
             foreach (var bullet in Bullets)
