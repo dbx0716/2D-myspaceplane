@@ -20,8 +20,6 @@ namespace myspaceplane
         public virtual void Draw(Graphics g)
         {
             g.DrawImage(Properties.Resources.enemy1, Rectangle);
-            g.DrawImage(Properties.Resources.enemy2, Rectangle);
-            g.DrawImage(Properties.Resources.enemy3, Rectangle);
         }
             public void Move(Size size)
         {
