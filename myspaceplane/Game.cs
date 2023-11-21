@@ -74,10 +74,23 @@ namespace myspaceplane
         private Point GetEnemyLocation()
         {
             //随机在顶部产生敌人的函数
-
-            int enemyX = new Random().Next(0, GameWidth - 20);
-            int enemyY = 0;
-            return new Point(enemyX, enemyY);
+            int m = new Random().Next(1, 3);
+            switch (m)
+            {
+                case 1:
+                    int enemy1X = new Random().Next(0, GameWidth - 20);
+                    int enemy1Y = 0;
+                    return new Point(enemy1X, enemy1Y); break;
+                case 2:
+                    int enemy2X = new Random().Next(0, GameWidth - 20);
+                    int enemy2Y = 0;
+                    return new Point(enemy2X, enemy2Y); break;
+                case 3:
+                    int enemy3X = new Random().Next(0, GameWidth - 20);
+                    int enemy3Y = 0;
+                    return new Point(enemy3X, enemy3Y); break;
+                default: return new Point();
+            }
         }
         public Game()
         {

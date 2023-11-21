@@ -19,13 +19,13 @@ namespace myspaceplane
         }
         public virtual void Draw(Graphics g)
         {
-            g.DrawImage(Properties.Resources.enemy1, Rectangle);
+         
         }
-            public void Move(Size size)
+        public void Move(Size size)
         {
             //敌人移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X,
-       this.Rectangle.Y + enemyspeedY, Rectangle.Width, Rectangle.Height);
+                             this.Rectangle.Y + enemyspeedY, Rectangle.Width, Rectangle.Height);
         }
     }
 }
