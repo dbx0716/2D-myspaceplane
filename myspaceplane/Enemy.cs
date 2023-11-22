@@ -12,21 +12,25 @@ namespace myspaceplane
         public Image Image { get; set; }
         //初始化垂直方向上的速度
         private int enemyspeedY;
+        //初始化水平方向上的速度
+        private int enemyspeedX;
         public Enemy(Rectangle rec)
         {
             Rectangle = rec;
             //设置垂直方向上的速度
-            enemyspeedY = 10;
+            enemyspeedY = new Random().Next(10, 20);
+            //设置垂直方向上的速度
+            enemyspeedX = new Random().Next(-10, 10);
         }
         public void Draw(Graphics g)
         {
-            if(this.Image != null)
-                g.DrawImage(Image, Rectangle);
+            if(this.Image != null) 
+            g.DrawImage(Image, Rectangle);
         }
         public void Move(Size size)
         {
             //敌人移动的函数
-            this.Rectangle = new Rectangle(this.Rectangle.X,
+            this.Rectangle = new Rectangle(this.Rectangle.X + enemyspeedX,
                              this.Rectangle.Y + enemyspeedY, Rectangle.Width, Rectangle.Height);
         }
     }

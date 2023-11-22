@@ -6,6 +6,7 @@ namespace myspaceplane
         public FormMain()
         {
             InitializeComponent();
+          
         }
         private void FormMain_Load(object sender, EventArgs e)
         {
@@ -18,6 +19,7 @@ namespace myspaceplane
         {
             if (_game != null)
             {
+              
                 gameArea.Invalidate();
             }
         }

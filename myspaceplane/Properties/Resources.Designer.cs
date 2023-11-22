@@ -93,6 +93,16 @@ namespace myspaceplane.Properties {
         /// <summary>
         ///   查找 System.Drawing.Bitmap 类型的本地化资源。
         /// </summary>
+        internal static System.Drawing.Bitmap bulletA {
+            get {
+                object obj = ResourceManager.GetObject("bulletA", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
+        /// </summary>
         internal static System.Drawing.Bitmap enemy1 {
             get {
                 object obj = ResourceManager.GetObject("enemy1", resourceCulture);
@@ -116,6 +126,26 @@ namespace myspaceplane.Properties {
         internal static System.Drawing.Bitmap enemy3 {
             get {
                 object obj = ResourceManager.GetObject("enemy3", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
+        /// </summary>
+        internal static System.Drawing.Bitmap enemy4 {
+            get {
+                object obj = ResourceManager.GetObject("enemy4", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   查找 System.Drawing.Bitmap 类型的本地化资源。
+        /// </summary>
+        internal static System.Drawing.Bitmap enemyA {
+            get {
+                object obj = ResourceManager.GetObject("enemyA", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -41,7 +41,11 @@ namespace myspaceplane
             int BloodLevelY = Rectangle.Y+60;
             //设置血条颜色
             g.FillRectangle(Brushes.Gray, Rectangle.X, BloodLevelY, Rectangle.Width, BloodLevelHeight);
-            g.FillRectangle(Brushes.Red, BloodLevelX, BloodLevelY, BloodLevelWidth, BloodLevelHeight);
+            if (BloodLevel > 30)
+            {
+                g.FillRectangle(Brushes.Green, BloodLevelX, BloodLevelY, BloodLevelWidth, BloodLevelHeight);
+            }
+            else g.FillRectangle(Brushes.Red, BloodLevelX, BloodLevelY, BloodLevelWidth, BloodLevelHeight);
         }
         public void DecreaseBloodLevel (int amount)
         {

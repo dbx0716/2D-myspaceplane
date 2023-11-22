@@ -30,8 +30,7 @@
         {
             gameArea = new UserControlnoBlink();
             panelRight = new Panel();
-            BloodLevellabel = new Label();
-            lblMessage = new Label();
+            scorelabel = new Label();
             panelRight.SuspendLayout();
             SuspendLayout();
             // 
@@ -49,31 +48,21 @@
             // panelRight
             // 
             panelRight.BackColor = Color.FromArgb(255, 192, 192);
-            panelRight.Controls.Add(BloodLevellabel);
-            panelRight.Controls.Add(lblMessage);
+            panelRight.Controls.Add(scorelabel);
             panelRight.Dock = DockStyle.Right;
             panelRight.Location = new Point(553, 20);
             panelRight.Name = "panelRight";
             panelRight.Size = new Size(157, 607);
             panelRight.TabIndex = 1;
             // 
-            // BloodLevellabel
+            // scorelabel
             // 
-            BloodLevellabel.AutoSize = true;
-            BloodLevellabel.Location = new Point(6, 99);
-            BloodLevellabel.Name = "BloodLevellabel";
-            BloodLevellabel.Size = new Size(90, 20);
-            BloodLevellabel.TabIndex = 1;
-            BloodLevellabel.Text = "BloodLevel";
-            // 
-            // lblMessage
-            // 
-            lblMessage.AutoSize = true;
-            lblMessage.Location = new Point(6, 50);
-            lblMessage.Name = "lblMessage";
-            lblMessage.Size = new Size(109, 20);
-            lblMessage.TabIndex = 0;
-            lblMessage.Text = "BulletAmount";
+            scorelabel.AutoSize = true;
+            scorelabel.Location = new Point(15, 18);
+            scorelabel.Name = "scorelabel";
+            scorelabel.Size = new Size(51, 20);
+            scorelabel.TabIndex = 0;
+            scorelabel.Text = "Score";
             // 
             // FormMain
             // 
@@ -98,7 +87,6 @@
 
         private UserControlnoBlink gameArea;
         private Panel panelRight;
-        private Label lblMessage;
-        private Label BloodLevellabel;
+        private Label scorelabel;
     }
 }
