@@ -10,12 +10,8 @@ namespace myspaceplane
     {
         public Enemy3(Rectangle rec) : base(rec)
         {
-
+            this.Image = Properties.Resources.enemy3;
         }
-        public override void Draw(Graphics g)
-        {
-            //得到敌人的图
-            g.DrawImage(Properties.Resources.enemy3, Rectangle);
-        }
+      
     }
 }

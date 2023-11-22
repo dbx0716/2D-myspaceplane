@@ -9,6 +9,7 @@ namespace myspaceplane
     internal class Enemy
     {
         public Rectangle Rectangle { get; set; }
+        public Image Image { get; set; }
         //初始化垂直方向上的速度
         private int enemyspeedY;
         public Enemy(Rectangle rec)
@@ -17,9 +18,10 @@ namespace myspaceplane
             //设置垂直方向上的速度
             enemyspeedY = 10;
         }
-        public virtual void Draw(Graphics g)
+        public void Draw(Graphics g)
         {
-         
+            if(this.Image != null)
+                g.DrawImage(Image, Rectangle);
         }
         public void Move(Size size)
         {

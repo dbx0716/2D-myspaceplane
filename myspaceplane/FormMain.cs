@@ -14,12 +14,10 @@ namespace myspaceplane
             _game.gameChanged += Game_gameChanged;
 
         }
-        private void Game_gameChanged(string message1, string message2)
+        private void Game_gameChanged()
         {
             if (_game != null)
             {
-                this.lblMessage.Text = message1;
-                this.BloodLevellabel.Text = message2;
                 gameArea.Invalidate();
             }
         }
