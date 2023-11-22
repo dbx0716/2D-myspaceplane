@@ -5,22 +5,23 @@ namespace myspaceplane
         private Game? _game;
         public FormMain()
         {
-            InitializeComponent();
-          
+            InitializeComponent();      
         }
         private void FormMain_Load(object sender, EventArgs e)
         {
             //初始化游戏类
             _game = new Game();
             _game.gameChanged += Game_gameChanged;
-
         }
-        private void Game_gameChanged()
+        private void Game_gameChanged(string message)
         {
             if (_game != null)
             {
-              
-                gameArea.Invalidate();
+                this.Invoke((MethodInvoker)delegate
+                {
+                    this.scorelabel.Text = message;
+                    gameArea.Invalidate();
+                });              
             }
         }
         private void gameArea_Paint(object sender, PaintEventArgs e)
