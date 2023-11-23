@@ -56,13 +56,13 @@ namespace myspaceplane
         {
             Rectangle = rec;
             //设置垂直方向上的速度
-            enemyAspeedY = 2;
+            enemyAspeedY = 10;
             //设置水平方向上的速度
-            enemyAspeedX = new Random().Next(0, 5); ;
+            enemyAspeedX = new Random().Next(5, 10); ;
         }
         public void Draw(Graphics g)
         {
-            //得到敌人的图           
+            //得到敌人A的图           
             g.DrawImage(Properties.Resources.enemyA, Rectangle);
         }
         public void Move(Size size)

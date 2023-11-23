@@ -32,6 +32,17 @@ namespace myspaceplane
             //敌人移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X + enemyspeedX,
                              this.Rectangle.Y + enemyspeedY, Rectangle.Width, Rectangle.Height);
+            //使轨迹多变
+            if (this.Rectangle.X < 0)
+            {
+                this.Rectangle = new Rectangle(0, this.Rectangle.Y, Rectangle.Width, Rectangle.Height);
+                enemyspeedX *= -1;
+            }
+            if (this.Rectangle.X +Rectangle.Width>size.Width)
+            {
+                this.Rectangle = new Rectangle(size.Width-this.Rectangle.Width, this.Rectangle.Y, Rectangle.Width, Rectangle.Height);
+                enemyspeedX *= -1;
+            }
         }
     }
 }

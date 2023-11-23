@@ -78,8 +78,8 @@ namespace myspaceplane
         {
             //子弹出现的位置在敌人的下方的函数
             int bulletAX = _enemyA.Rectangle.X + (_enemyA.Rectangle.Width / 2) - 15;
-            int bulletAY = _enemyA.Rectangle.Y + 80;
-            bulletA = new BulletA(new Rectangle(bulletAX, bulletAY, 25, 80));
+            int bulletAY = _enemyA.Rectangle.Y + 90;
+            bulletA = new BulletA(new Rectangle(bulletAX, bulletAY, 25, 50));
             return new Point(bulletAX, bulletAY);
         }
 
@@ -109,6 +109,7 @@ namespace myspaceplane
         {
             this.Timer.Stop();
             List<Bullet> bulletsBack = new List<Bullet>();
+            List<BulletA> bulletsABack = new List<BulletA>();
             List<Enemy> enemiesBack = new List<Enemy>();
             //对子弹
             foreach (var bullet in Bullets)
@@ -129,44 +130,7 @@ namespace myspaceplane
                         Score += 20;
                     }
                 }
-            }
-            if (Score >= 40 && _enemyA == null)
-            {
-                _enemyA = new EnemyA(GameWidth, GameHeight);
-            }
-            if (_enemyA != null)
-            {
-                _enemyA.Move(new Size(GameWidth, GameHeight));
-                if (_enemyA.Rectangle.IntersectsWith(_plane.Rectangle))
-                {
-                    // 敌人A和飞机相撞回收,产生爆炸，并且飞机扣血
-                    _plane.DecreaseBloodLevel(100);
-                }
-                foreach (var bullet in Bullets)
-                {
-                    if (bullet.Rectangle.IntersectsWith(_enemyA.Rectangle))
-                    {
-                        //子弹和敌人A相撞时回收子弹,并且敌人A扣血
-                        bulletsBack.Add(bullet);
-                        _enemyA.DecreaseBloodLevelA(10);
-                    }
-                }
-                if (DateTime.Now > lastBulletATime)
-                {
-                    {
-                        //保证2秒内只能发射一颗bullet避免卡bug
-                        BulletA bulletA = new BulletA(new Rectangle(GetBulletALocation(), new Size(25, 80)));
-                        BulletsA.Add(bulletA);
-                        // 更新上次发射子弹的时间为后面这次发射子弹的时间
-                        lastBulletATime = DateTime.Now;
-                    }
-                    lastBulletATime = DateTime.Now.AddSeconds(2);
-                }
-            }
 
-            foreach (var bulletBack in bulletsBack)
-            {
-                Bullets.Remove(bulletBack);
             }
             //对敌人
             foreach (var _enemy in Enemies)
@@ -178,7 +142,6 @@ namespace myspaceplane
                     enemiesBack.Add(_enemy);
                     _plane.DecreaseBloodLevel(10);
                 }
-
                 if (_enemy.Rectangle.IntersectsWith(_plane.Rectangle))
                 {
                     // 敌人和飞机相撞回收,产生爆炸，并且飞机扣血
@@ -186,12 +149,51 @@ namespace myspaceplane
                     _plane.DecreaseBloodLevel(10);
                 }
             }
-            foreach (var enemyBack in enemiesBack)
+            //对敌人A
+            if (Score >= 40 && _enemyA == null)
             {
-                Enemies.Remove(enemyBack);
+                _enemyA = new EnemyA(GameWidth, GameHeight);
             }
-
-
+            if (_enemyA != null)
+            {
+                //敌人A移动
+                _enemyA.Move(new Size(GameWidth, GameHeight));
+                if (DateTime.Now > lastBulletATime)
+                {
+                    {
+                        //保证2秒内只能发射一颗bullet避免卡bug
+                        BulletA bulletA = new BulletA(new Rectangle(GetBulletALocation(), new Size(25, 50)));
+                        BulletsA.Add(bulletA);
+                        // 更新上次发射子弹的时间为后面这次发射子弹的时间
+                        lastBulletATime = DateTime.Now;
+                    }
+                    lastBulletATime = DateTime.Now.AddSeconds(2);
+                }
+                foreach (var bulletA in BulletsA)
+                {
+                    bulletA.Move(new Size(GameWidth, GameHeight));
+                    if (bulletA.Rectangle.Top > 700)
+                    {
+                        // 子弹底部超出边界时回收
+                        bulletsABack.Add(bulletA);
+                    }
+                    if (bulletA.Rectangle.IntersectsWith(_plane.Rectangle))
+                    {
+                        //子弹A和飞机相撞时回收子弹A,飞机扣血
+                        bulletsABack.Add(bulletA);
+                        _plane.DecreaseBloodLevel(10);
+                    }
+                }
+                foreach (var bullet in Bullets)
+                {
+                    if (bullet.Rectangle.IntersectsWith(_enemyA.Rectangle))
+                    {
+                        //子弹和敌人A相撞时回收子弹,并且敌人A扣血
+                        bulletsBack.Add(bullet);
+                        _enemyA.DecreaseBloodLevelA(10);
+                    }
+                }             
+            }
             //保证两秒生成一个敌人
             if (DateTime.Now > lastEnemyTime)
             {
@@ -218,6 +220,20 @@ namespace myspaceplane
                         break;
                 }
                 lastEnemyTime = DateTime.Now.AddSeconds(2);
+            }
+            //子弹回收
+            foreach (var bulletBack in bulletsBack)
+            {
+                Bullets.Remove(bulletBack);
+            }
+            foreach (var bulletABack in bulletsABack)
+            {
+                bulletsABack.Remove(bulletA);
+            }
+            //敌人回收
+            foreach (var enemyBack in enemiesBack)
+            {
+                Enemies.Remove(enemyBack);
             }
             //通知form游戏改变了
             gameChanged($"Scores:{Score}");
@@ -253,12 +269,9 @@ namespace myspaceplane
             {
                 bullet.Draw(_g);
             }
-            if (BulletsA != null)
+            foreach (var bulletA in BulletsA)
             {
-                foreach (var bulletA in BulletsA)
-                {
-                    bulletA.Draw(_g);
-                }
+                bulletA.Draw(_g);
             }
             //画血条
             _plane.DrawBloodLevel(_g);
@@ -267,7 +280,6 @@ namespace myspaceplane
                 _enemyA.DrawBloodLevelA(_g);
             }
             //画敌人
-
             foreach (var _enemy in Enemies)
             {
                 _enemy.Draw(_g);

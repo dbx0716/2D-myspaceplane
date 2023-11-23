@@ -8,6 +8,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "解决方案项", "解决方案项", "{9FE5046C-B4AE-4937-A619-87231D239063}"
 	ProjectSection(SolutionItems) = preProject
 		Memo.txt = Memo.txt
+		memo2.txt = memo2.txt
 	EndProjectSection
 EndProject
 Global

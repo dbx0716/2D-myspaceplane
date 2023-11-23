@@ -5,7 +5,8 @@ namespace myspaceplane
         private Game? _game;
         public FormMain()
         {
-            InitializeComponent();      
+            InitializeComponent();
+      
         }
         private void FormMain_Load(object sender, EventArgs e)
         {

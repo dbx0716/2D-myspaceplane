@@ -28,7 +28,7 @@ namespace myspaceplane
         {
             //子弹移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X,
-       this.Rectangle.Y + bulletAspeedY, Rectangle.Width, Rectangle.Height);
+        this.Rectangle.Y + bulletAspeedY, Rectangle.Width, Rectangle.Height);
 
         }
     }
