@@ -14,9 +14,15 @@ namespace myspaceplane
         private const int Step = 12;
         private const int PlaneWidth = 120;
         private const int PlaneHeight = 55;
-        private const int MaxBloodLevel = 100;
+        private const int MaxBloodLevel = 200;
         private int _gameWidth;
         private int _gameHeight;
+        private Point _position;
+        public System.Drawing.Point GetPosition()
+        {
+            // 返回飞机矩形的左上角坐标作为飞机位置
+            return new System.Drawing.Point(Rectangle.X, Rectangle.Y);
+        }
         public int BloodLevel { get; set; }
         public Plane(int gameWidth, int gameHeight)
         {
@@ -41,7 +47,7 @@ namespace myspaceplane
             int BloodLevelY = Rectangle.Y+60;
             //设置血条颜色
             g.FillRectangle(Brushes.Gray, Rectangle.X, BloodLevelY, Rectangle.Width, BloodLevelHeight);
-            if (BloodLevel > 30)
+            if (BloodLevel > 80)
             {
                 g.FillRectangle(Brushes.Green, BloodLevelX, BloodLevelY, BloodLevelWidth, BloodLevelHeight);
             }

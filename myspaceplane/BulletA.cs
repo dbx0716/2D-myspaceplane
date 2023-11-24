@@ -8,28 +8,39 @@ namespace myspaceplane
 {
     internal class BulletA
     {
+        private Plane _plane;
         public Rectangle Rectangle { get; set; }
-        //初始化子弹垂直方向上速度
-        private int bulletAspeedY;
-        //初始化子弹水平方向上速度
-        private int bulletAspeedX;
-        public BulletA(Rectangle rec)
+        public BulletA(Rectangle rec, Plane targetplane)
         {
             Rectangle = rec;
-            //设置子弹垂直方向上的速度
-            bulletAspeedY = 20;
+            //设置飞机为子弹A追踪的目标
+            _plane = targetplane;
         }
         public void Draw(Graphics g)
         {
-            //得到子弹的图           
+            //得到子弹A的图           
             g.DrawImage(Properties.Resources.bulletA, Rectangle);
         }
         public void Move(Size size)
         {
-            //子弹移动的函数
-            this.Rectangle = new Rectangle(this.Rectangle.X,
-        this.Rectangle.Y + bulletAspeedY, Rectangle.Width, Rectangle.Height);
-
+            // 得到方向向量
+            float directionX = _plane.Rectangle.X - this.Rectangle.X;
+            float directionY = _plane.Rectangle.Y - this.Rectangle.Y;
+            // 得到和飞机的距离
+            float distance = (float)Math.Sqrt(directionX * directionX + directionY * directionY);
+            //得到单位向量
+            directionX /= distance;
+            directionY /= distance;
+            // 设置子弹的速度
+            float bulletSpeed = 10;
+            // 更新子弹的位置
+            this.Rectangle = new Rectangle(
+                this.Rectangle.X + (int)(directionX * bulletSpeed),
+                this.Rectangle.Y + (int)(directionY * bulletSpeed),
+                this.Rectangle.Width,
+                this.Rectangle.Height
+            );
         }
+
     }
 }
