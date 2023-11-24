@@ -10,9 +10,9 @@ namespace myspaceplane
     {
         public Rectangle Rectangle { get; set; }
         //初始化垂直方向上的速度
-        private int enemyAspeedY;
+        private int enemyAspeedY =1;
         //初始化水平方向上的速度
-        private int enemyAspeedX;
+        private int enemyAspeedX = new Random().Next(5, 10);
         private const int Step = 12;
         private const int PlaneWidth = 300;
         private const int PlaneHeight = 100;
@@ -55,10 +55,6 @@ namespace myspaceplane
         public EnemyA(Rectangle rec)
         {
             Rectangle = rec;
-            //设置垂直方向上的速度
-            enemyAspeedY = 10;
-            //设置水平方向上的速度
-            enemyAspeedX = new Random().Next(5, 10); ;
         }
         public void Draw(Graphics g)
         {
@@ -70,6 +66,17 @@ namespace myspaceplane
             //敌人A移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X + enemyAspeedX,
        this.Rectangle.Y + enemyAspeedY, Rectangle.Width, Rectangle.Height);
+            //使轨迹多变
+            if (this.Rectangle.X < 100)
+            {
+                this.Rectangle = new Rectangle(100, this.Rectangle.Y, Rectangle.Width, Rectangle.Height);
+                enemyAspeedX *= -1;
+            }
+            if (this.Rectangle.X + Rectangle.Width > size.Width-100)
+            {
+                this.Rectangle = new Rectangle(size.Width - this.Rectangle.Width-100, this.Rectangle.Y, Rectangle.Width, Rectangle.Height);
+                enemyAspeedX *= -1;
+            }
         }
     }
 }

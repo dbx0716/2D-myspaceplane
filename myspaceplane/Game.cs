@@ -228,7 +228,7 @@ namespace myspaceplane
             }
             foreach (var bulletABack in bulletsABack)
             {
-                bulletsABack.Remove(bulletA);
+                BulletsA.Remove(bulletABack);
             }
             //敌人回收
             foreach (var enemyBack in enemiesBack)

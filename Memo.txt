@@ -256,17 +256,13 @@ namespace myspaceplane
     internal class BulletA
     {
         public Rectangle Rectangle { get; set; }
-        //初始化子弹垂直方向上速度
-        private int bulletAspeedY;
-        //初始化子弹水平方向上速度
-        private int bulletAspeedX;
+        
         private Plane _plane;
 
         public BulletA(Rectangle rec)
         {
             Rectangle = rec;
-            //设置子弹垂直方向上的速度
-            //bulletAspeedY = 20;
+           
         }
         public void Draw(Graphics g)
         {
@@ -276,23 +272,17 @@ namespace myspaceplane
         public void Move(Size size)
         {
             //子弹移动的函数
-           this.Rectangle = new Rectangle(this.Rectangle.X,
-       this.Rectangle.Y + bulletAspeedY, Rectangle.Width, Rectangle.Height);
+          
             Plane _plane = new Plane(1000,700);
             float directionX = _plane.Rectangle.X - this.Rectangle.X;
             float directionY =_plane.Rectangle.Y - this.Rectangle.Y;
-
-            // 计算方向向量的长度，即距离
             float distance = (float)Math.Sqrt(directionX * directionX + directionY * directionY);
-
-            // 将方向向量标准化，即转换为单位向量
+            // 转换为单位向量
             directionX /= distance;
             directionY /= distance;
-
-            // 设置子弹的速度，可以根据需要调整
+            // 设置子弹的速度
             float bulletSpeed = 10;
-
-            // 根据方向向量和速度更新子弹的位置
+            // 更新子弹的位置
             this.Rectangle = new Rectangle(
                 this.Rectangle.X + (int)(directionX * bulletSpeed),
                 this.Rectangle.Y + (int)(directionY * bulletSpeed),
