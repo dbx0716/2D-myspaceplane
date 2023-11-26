@@ -18,7 +18,7 @@ namespace myspaceplane
         {
             Rectangle = rec;
             //设置垂直方向上的速度
-            enemyspeedY = new Random().Next(10, 20);
+            enemyspeedY = new Random().Next(8, 15);
             //设置垂直方向上的速度
             enemyspeedX = new Random().Next(-10, 10);
         }

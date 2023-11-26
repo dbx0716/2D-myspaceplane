@@ -2,27 +2,42 @@ namespace myspaceplane
 {
     public partial class FormMain : Form
     {
-        private Game? _game;
+        private bool gameIsRunning = false;
+        private Game _game;
         public FormMain()
         {
             InitializeComponent();
-      
         }
         private void FormMain_Load(object sender, EventArgs e)
         {
-            //初始化游戏类
-            _game = new Game();
-            _game.gameChanged += Game_gameChanged;
+            if (gameIsRunning)
+            {
+                //初始化游戏类
+                _game = new Game();
+                _game.gameChanged += Game_gameChanged;
+            }
         }
-        private void Game_gameChanged(string message)
+        private void Game_gameChanged()
         {
             if (_game != null)
             {
-                this.Invoke((MethodInvoker)delegate
+                int Num = _game.CheckGameOver(0);
+                if (Num == 1)
                 {
-                    this.scorelabel.Text = message;
-                    gameArea.Invalidate();
-                });              
+                    //显示游戏结束
+                    MessageBox.Show($"Game Over!You lose!\n   Your score is {_game.Score}");
+                    //重置游戏
+                    _game = new Game();
+                }
+                if (Num == 2)
+                {
+                    //显示游戏结束
+                    MessageBox.Show($"Game Over!You win!\n   Your score is {_game.Score}");
+                    //重置游戏
+                    _game = new Game();
+                }
+                //重绘游戏区域
+                gameArea.Invalidate();
             }
         }
         private void gameArea_Paint(object sender, PaintEventArgs e)
@@ -38,10 +53,28 @@ namespace myspaceplane
             if (_game != null)
             {
                 _game.KeyDown(e.KeyCode.ToString());
+                //重绘游戏区域
                 gameArea.Invalidate();
             }
         }
 
+        private void buttonstartgame_Click(object sender, EventArgs e)
+        {
+            if (!gameIsRunning)
+            {
+                //重置游戏
+                _game = new Game();
+                //重绘游戏区域
+                gameArea.Invalidate();
+                _game.gameChanged += Game_gameChanged;
+                gameIsRunning = true;
+            }
+        }
 
+        private void buttonaboutme_Click(object sender, EventArgs e)
+        {
+            Formaboutme form = new Formaboutme();
+            form.ShowDialog();
+        }
     }
 }

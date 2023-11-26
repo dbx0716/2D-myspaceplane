@@ -30,7 +30,8 @@
         {
             gameArea = new UserControlnoBlink();
             panelRight = new Panel();
-            scorelabel = new Label();
+            buttonaboutme = new Button();
+            buttonstartgame = new Button();
             panelRight.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,22 +48,38 @@
             // 
             // panelRight
             // 
-            panelRight.BackColor = Color.FromArgb(255, 192, 192);
-            panelRight.Controls.Add(scorelabel);
+            panelRight.BackColor = Color.FromArgb(255, 128, 128);
+            panelRight.Controls.Add(buttonaboutme);
+            panelRight.Controls.Add(buttonstartgame);
             panelRight.Dock = DockStyle.Right;
             panelRight.Location = new Point(553, 20);
             panelRight.Name = "panelRight";
             panelRight.Size = new Size(157, 607);
             panelRight.TabIndex = 1;
             // 
-            // scorelabel
+            // buttonaboutme
             // 
-            scorelabel.AutoSize = true;
-            scorelabel.Location = new Point(15, 18);
-            scorelabel.Name = "scorelabel";
-            scorelabel.Size = new Size(51, 20);
-            scorelabel.TabIndex = 0;
-            scorelabel.Text = "Score";
+            buttonaboutme.BackColor = Color.FromArgb(255, 192, 192);
+            buttonaboutme.Font = new Font("宋体", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            buttonaboutme.Location = new Point(6, 146);
+            buttonaboutme.Name = "buttonaboutme";
+            buttonaboutme.Size = new Size(139, 40);
+            buttonaboutme.TabIndex = 2;
+            buttonaboutme.Text = "关于我";
+            buttonaboutme.UseVisualStyleBackColor = false;
+            buttonaboutme.Click += buttonaboutme_Click;
+            // 
+            // buttonstartgame
+            // 
+            buttonstartgame.BackColor = Color.FromArgb(255, 192, 192);
+            buttonstartgame.Font = new Font("宋体", 15F, FontStyle.Regular, GraphicsUnit.Point);
+            buttonstartgame.Location = new Point(6, 78);
+            buttonstartgame.Name = "buttonstartgame";
+            buttonstartgame.Size = new Size(139, 43);
+            buttonstartgame.TabIndex = 1;
+            buttonstartgame.Text = "开始游戏";
+            buttonstartgame.UseVisualStyleBackColor = false;
+            buttonstartgame.Click += buttonstartgame_Click;
             // 
             // FormMain
             // 
@@ -75,11 +92,10 @@
             Name = "FormMain";
             Padding = new Padding(20);
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "FormMain";
+            Text = "太空大战";
             Load += FormMain_Load;
             KeyDown += FormMain_KeyDown;
             panelRight.ResumeLayout(false);
-            panelRight.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -87,6 +103,7 @@
 
         private UserControlnoBlink gameArea;
         private Panel panelRight;
-        private Label scorelabel;
+        private Button buttonstartgame;
+        private Button buttonaboutme;
     }
 }
