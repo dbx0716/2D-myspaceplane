@@ -26,15 +26,17 @@ namespace myspaceplane
                 {
                     //显示游戏结束
                     MessageBox.Show($"Game Over!You lose!\n   Your score is {_game.Score}");
-                    //重置游戏
-                    _game = new Game();
+                    if (MessageBoxButtons.OK == 0)
+                        //重置游戏
+                        _game = new Game();
                 }
                 if (Num == 2)
                 {
                     //显示游戏结束
                     MessageBox.Show($"Game Over!You win!\n   Your score is {_game.Score}");
-                    //重置游戏
-                    _game = new Game();
+                    if (MessageBoxButtons.OK == 0)
+                        //重置游戏
+                        _game = new Game();
                 }
                 //重绘游戏区域
                 gameArea.Invalidate();
@@ -57,7 +59,6 @@ namespace myspaceplane
                 gameArea.Invalidate();
             }
         }
-
         private void buttonstartgame_Click(object sender, EventArgs e)
         {
             if (!gameIsRunning)
@@ -70,7 +71,6 @@ namespace myspaceplane
                 gameIsRunning = true;
             }
         }
-
         private void buttonaboutme_Click(object sender, EventArgs e)
         {
             Formaboutme form = new Formaboutme();

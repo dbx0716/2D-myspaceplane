@@ -83,7 +83,7 @@ namespace myspaceplane
         private Point GetEnemyLocation()
         {
             //随机在顶部产生敌人的函数
-            int enemyX = new Random().Next(0, GameWidth - 60);
+            int enemyX = new Random().Next(60, GameWidth - 60);
             int enemyY = 0;
             return new Point(enemyX, enemyY);
         }
@@ -233,7 +233,11 @@ namespace myspaceplane
             {
                 //敌人A移动
                 _enemyA.Move(new Size(GameWidth, GameHeight));
-
+                if (_plane.Rectangle.IntersectsWith(_enemyA.Rectangle) || _enemyA.Rectangle.Top > 700)
+                {
+                    //飞机和敌人A相撞时候或敌人A离开游戏屏幕时候检查游戏是否结束
+                    CheckGameOver(0);
+                }
                 if (DateTime.Now > lastBulletATime)
                 {
                     {
@@ -372,10 +376,14 @@ namespace myspaceplane
                     //当敌人A被击败时游戏结束
                     return 2;
                 }
+                if (_plane.Rectangle.IntersectsWith(_enemyA.Rectangle) || _enemyA.Rectangle.Top > 700)
+                {
+                    //当飞机和敌人A相撞或敌人A离开游戏界面时游戏结束
+                    return 1;
+                }
             }
             return 0;
         }
-
         /// <summary>
         /// 绘制当前游戏的场景
         /// </summary>
@@ -412,7 +420,10 @@ namespace myspaceplane
             }
             foreach (var bulletB in BulletsB.ToList())
             {
-                bulletB.Draw(_g);
+                if (_enemy != null && GetBulletBLocation() != Point.Empty)
+                {
+                    bulletB.Draw(_g);
+                }
             }
             //画血条
             _plane.DrawBloodLevel(_g);
