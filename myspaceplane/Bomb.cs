@@ -9,10 +9,8 @@ namespace myspaceplane
     internal class Bomb
     {
         public Rectangle Rectangle { get; set; }
-        private int timeLeft = 2;
-        private bool isAlive;
-
-        // TimerTick 方法用于处理计时器逻辑
+        private int timeLeft = 100;
+        private bool isAlive=true;
         public void TimerTick()
         {
             timeLeft--;

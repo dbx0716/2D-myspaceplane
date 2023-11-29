@@ -71,6 +71,9 @@ namespace myspaceplane
         public event GameChanged gameChanged;
         //设置背景图的位置
         private int backgroundY = 0;
+        //关联子弹和被其打到的敌人
+        private Dictionary<Bullet, Enemy> HitEnemies = new Dictionary<Bullet, Enemy>();
+
         private Point GetBulletLocation()
         {
             //子弹出现的位置在飞机的上方的函数
@@ -106,12 +109,11 @@ namespace myspaceplane
         }
             return Point.Empty;
         }
-        private Point GetBombLocation()
+       private Point GetBombLocation(Enemy hitEnemy)
         {
-            //子弹B出现的位置在敌人的下方的函数
-            int bombX = _enemy.Rectangle.X + (_enemy.Rectangle.Width / 2) - 15;
-            int bombY = _enemy.Rectangle.Y + 60;
-            bomb = new Bomb(new Rectangle(bombX, bombY, 20, 40));
+            // 爆炸出现的位置在被打到的敌人的下方的函数
+            int bombX = hitEnemy.Rectangle.X-50;
+            int bombY = hitEnemy.Rectangle.Y-80;
             return new Point(bombX, bombY);
         }
         public Game()
@@ -160,8 +162,7 @@ namespace myspaceplane
                         //子弹和敌人相撞时回收子弹和敌人,产生爆炸
                         bulletsBack.Add(bullet);
                         enemiesBack.Add(_enemy);
-                        Bomb bomb = new Bomb(new Rectangle(GetBombLocation(), new Size(20, 40)));
-                        Bombs.Add(bomb);
+                        HitEnemies[bullet] = _enemy;                      
                         Score += 20;
                     }
                 }
@@ -187,7 +188,7 @@ namespace myspaceplane
                     }
                 }
             }
-            if (DateTime.Now > lastBulletBTime)
+            if (DateTime.Now > lastBulletBTime&&Enemies.Count!=0)
             {
                 {
                     //得到子弹B位置
@@ -304,8 +305,8 @@ namespace myspaceplane
                 {
                     case 1:
                         _enemy = new Enemy1(new Rectangle(GetEnemyLocation(), new Size(120, 60)));
-                        Enemies.Add(_enemy);
-                        break;
+                        Enemies.Add(_enemy);                     
+                            break;
                     case 2:
                         _enemy = new Enemy2(new Rectangle(GetEnemyLocation(), new Size(140, 50)));
                         Enemies.Add(_enemy);
@@ -337,6 +338,19 @@ namespace myspaceplane
             foreach (var bulletBBack in bulletsBBack.ToList())
             {
                 BulletsB.Remove(bulletBBack);
+            }           
+            //敌人回收
+            foreach (var enemyBack in enemiesBack.ToList())
+            {
+                Enemies.Remove(enemyBack);
+            }
+            //子弹打到敌人产生爆炸
+            foreach (var hitBulletEnemyPair in HitEnemies)
+            {
+                var hitBullet = hitBulletEnemyPair.Key;
+                var hitEnemy = hitBulletEnemyPair.Value;
+                Bomb bomb = new Bomb(new Rectangle(GetBombLocation(hitEnemy), new Size(250, 250)));
+                Bombs.Add(bomb);
             }
             //爆炸回收
             foreach (var bombBack in bombsBack.ToList())
@@ -344,16 +358,13 @@ namespace myspaceplane
                 Bombs.Remove(bombBack);
             }
             //爆炸定时
-            foreach (var bomb in Bombs)
+            foreach (var bomb in Bombs.ToList())
             {
-                bomb.TimerTick();
+                bomb.TimerTick();   
+                bombsBack.Remove(bomb);
             }
-            //敌人回收
-            foreach (var enemyBack in enemiesBack.ToList())
-            {
-                Enemies.Remove(enemyBack);
-            }
-
+            //清空被打到的敌人
+            HitEnemies.Clear();
             //通知form游戏改变了
             gameChanged();
             this.Timer.Start();
@@ -415,10 +426,12 @@ namespace myspaceplane
             {
                 bullet.Draw(_g);
             }
+            //画子弹A
             foreach (var bulletA in BulletsA.ToList())
             {
                 bulletA.Draw(_g);
             }
+            //画子弹B
             foreach (var bulletB in BulletsB.ToList())
             {
                 if (_enemy != null)
@@ -444,7 +457,10 @@ namespace myspaceplane
             //画爆炸
             foreach (var bomb in Bombs.ToList())
             {
-                bomb.Draw(_g);
+                if (bomb.IsAlive)
+                {
+                    bomb.Draw(_g);
+                }
             }
             //显示得分和提示语
             //字体
