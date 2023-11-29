@@ -357,7 +357,7 @@ namespace myspaceplane
                         //子弹A和飞机相撞时回收子弹A
                         bulletsABack.Add(bulletA);
                         //飞机扣血
-                        _plane.DecreaseBloodLevel(10);
+                        _plane.DecreaseBloodLevel(20);
                         //检查游戏是否结束
                         CheckGameOver(0);
                     }
