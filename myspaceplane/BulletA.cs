@@ -6,8 +6,12 @@ using System.Threading.Tasks;
 
 namespace myspaceplane
 {
+    /// <summary>
+    /// 子弹A
+    /// </summary>
     internal class BulletA
     {
+        //初始化飞机
         private Plane _plane;
         public Rectangle Rectangle { get; set; }
         public BulletA(Rectangle rec, Plane targetplane)
@@ -16,11 +20,20 @@ namespace myspaceplane
             //设置飞机为子弹A追踪的目标
             _plane = targetplane;
         }
+
+        /// <summary>
+        /// 得到子弹A的图 
+        /// </summary>
+        /// <param name="g"></param>
         public void Draw(Graphics g)
         {
-            //得到子弹A的图           
             g.DrawImage(Properties.Resources.bulletA, Rectangle);
         }
+
+        /// <summary>
+        /// 子弹A移动
+        /// </summary>
+        /// <param name="size"></param>
         public void Move(Size size)
         {
             // 得到方向向量
@@ -41,6 +54,5 @@ namespace myspaceplane
                 this.Rectangle.Height
             );
         }
-
     }
 }

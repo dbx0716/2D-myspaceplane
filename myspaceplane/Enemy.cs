@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace myspaceplane
 {
+    /// <summary>
+    /// 敌人
+    /// </summary>
     internal class Enemy
     {
         public Rectangle Rectangle { get; set; }
@@ -22,17 +25,26 @@ namespace myspaceplane
             //设置垂直方向上的速度
             enemyspeedX = new Random().Next(-10, 10);
         }
+
+        /// <summary>
+        /// 得到敌人的图
+        /// </summary>
+        /// <param name="g"></param>
         public void Draw(Graphics g)
         {
             if(this.Image != null) 
             g.DrawImage(Image, Rectangle);
         }
+
+        /// <summary>
+        /// 敌人移动
+        /// </summary>
+        /// <param name="size"></param>
         public void Move(Size size)
         {
-            //敌人移动的函数
             this.Rectangle = new Rectangle(this.Rectangle.X + enemyspeedX,
                              this.Rectangle.Y + enemyspeedY, Rectangle.Width, Rectangle.Height);
-            //使轨迹多变
+            //使轨迹多变，触碰左右边界反弹
             if (this.Rectangle.X < 0)
             {
                 this.Rectangle = new Rectangle(0, this.Rectangle.Y, Rectangle.Width, Rectangle.Height);

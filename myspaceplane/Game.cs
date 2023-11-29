@@ -22,114 +22,147 @@ namespace myspaceplane
     /// </summary>
     internal class Game
     {
-        //定义图片大小
+        //定义游戏区域大小
         private const int GameWidth = 1000;
         private const int GameHeight = 700;
+        //设置背景图的位置
+        private int backgroundY = 0;
         //初始化分数
         public int Score = 0;
+        //自义定随机函数属性
         private Random rnd { get; set; }
-        //初始化飞机
-        private Plane _plane;
-        //得到keydown事件前飞机的位置
-        private Point _planePosition;
-        //初始化子弹
-        private Bullet bullet;
-        private BulletA bulletA;
-        private BulletB bulletB;
         //自义定子弹属性
         private List<Bullet> Bullets { get; set; }
+        //自义定子弹A属性
         private List<BulletA> BulletsA { get; set; }
+        //自义定子弹B属性
         private List<BulletB> BulletsB { get; set; }
-        //初始化子弹集合
-        private Point[] _bulletPoints;
-        private Point[] _bulletAPoints;
-        private Point[] _bulletBPoints;
-        //初始化子弹上一次发射的时间
-        private DateTime lastBulletTime;
-        private DateTime lastBulletATime;
-        private DateTime lastBulletBTime;
-        //初始化敌人
-        private Enemy _enemy;
-        private EnemyA _enemyA;
         //自义定敌人属性
         private List<Enemy> Enemies { get; set; }
-        //初始化敌人集合
-        private Point[] _enemyPoints;
-        //初始化敌人上一次出现的时间
-        private DateTime lastEnemyTime;
-        //初始化爆炸
-        private Bomb bomb;
         //自义定爆炸属性
         private List<Bomb> Bombs { get; set; }
-        //初始化爆炸集合
-        private Point[] _bombPoints;
         //自义定时钟属性
         public System.Timers.Timer Timer { get; set; }
+        //初始化飞机
+        private Plane _plane;
+        //初始化子弹
+        private Bullet bullet;
+        //初始化子弹A
+        private BulletA bulletA;
+        //初始化子弹B
+        private BulletB bulletB;
+        //初始化敌人
+        private Enemy _enemy;
+        //初始化敌人A
+        private EnemyA _enemyA;
+        //初始化爆炸
+        private Bomb bomb;
+        //初始化keydown事件前飞机的位置
+        private Point _planePosition;
+        //初始化子弹集合
+        private Point[] _bulletPoints;
+        //关联子弹和被其打到的敌人
+        private Dictionary<Bullet, Enemy> HitEnemies = new Dictionary<Bullet, Enemy>();
+        //初始化子弹上一次发射的时间
+        private DateTime lastBulletTime;
+        //初始化子弹A上一次发射的时间
+        private DateTime lastBulletATime;
+        //初始化子弹B上一次发射的时间
+        private DateTime lastBulletBTime;
+        //初始化敌人上一次出现的时间
+        private DateTime lastEnemyTime;
         //定义委托
         public delegate void GameChanged();
         //定义事件
         public event GameChanged gameChanged;
-        //设置背景图的位置
-        private int backgroundY = 0;
-        //关联子弹和被其打到的敌人
-        private Dictionary<Bullet, Enemy> HitEnemies = new Dictionary<Bullet, Enemy>();
 
+        /// <summary>
+        /// 子弹的位置
+        /// </summary>
+        /// <returns></returns>
         private Point GetBulletLocation()
         {
-            //子弹出现的位置在飞机的上方的函数
             int bulletX = _plane.Rectangle.X + (_plane.Rectangle.Width / 2) - 15;
             int bulletY = _plane.Rectangle.Y - 80;
             bullet = new Bullet(new Rectangle(bulletX, bulletY, 25, 80));
             return new Point(bulletX, bulletY);
         }
+
+        /// <summary>
+        /// 敌人的随机位置
+        /// </summary>
+        /// <returns></returns>
         private Point GetEnemyLocation()
         {
-            //随机在顶部产生敌人的函数
             int enemyX = new Random().Next(60, GameWidth - 60);
             int enemyY = 0;
             return new Point(enemyX, enemyY);
         }
+
+        /// <summary>
+        /// 子弹A的位置
+        /// </summary>
+        /// <param name="_planePosition">被跟踪时飞机的位置</param>
+        /// <returns></returns>
         private Point GetBulletALocation(Point _planePosition)
         {
-            //子弹出现的位置在敌人的下方的函数
             int bulletAX = _enemyA.Rectangle.X + (_enemyA.Rectangle.Width / 2) - 15;
             int bulletAY = _enemyA.Rectangle.Y + 90;
             bulletA = new BulletA(new Rectangle(bulletAX, bulletAY, 25, 50), _plane);
             return new Point(bulletAX, bulletAY);
         }
+
+        /// <summary>
+        /// 子弹B的位置
+        /// </summary>
+        /// <returns></returns>
         private Point GetBulletBLocation()
         {
             if (_enemy != null)
             {
-                //子弹B出现的位置在敌人的下方的函数
                 int bulletBX = _enemy.Rectangle.X + (_enemy.Rectangle.Width / 2) - 15;
                 int bulletBY = _enemy.Rectangle.Y + 90;
                 bulletB = new BulletB(new Rectangle(bulletBX, bulletBY, 20, 40));
                 return new Point(bulletBX, bulletBY);
-        }
+            }
             return Point.Empty;
         }
-       private Point GetBombLocation(Enemy hitEnemy)
+
+        /// <summary>
+        /// 爆炸的位置
+        /// </summary>
+        /// <param name="hitEnemy">被子弹打到的敌人</param>
+        /// <returns></returns>
+        private Point GetBombLocation(Enemy hitEnemy)
         {
-            // 爆炸出现的位置在被打到的敌人的下方的函数
-            int bombX = hitEnemy.Rectangle.X-50;
-            int bombY = hitEnemy.Rectangle.Y-80;
+            int bombX = hitEnemy.Rectangle.X - 50;
+            int bombY = hitEnemy.Rectangle.Y - 80;
             return new Point(bombX, bombY);
         }
+
+        /// <summary>
+        /// 游戏进行的函数
+        /// </summary>
         public Game()
         {
+            //随机产生
             rnd = new Random();
             //初始化飞机位置
             _plane = new Plane(GameWidth, GameHeight);
             //初始化子弹位置
             _bulletPoints = new Point[]
-        {
+            {
              GetBulletLocation()
-         };
+             };
+            //子弹列表
             Bullets = new List<Bullet>();
+            //子弹A列表
             BulletsA = new List<BulletA>();
+            //子弹B列表
             BulletsB = new List<BulletB>();
+            //敌人列表
             Enemies = new List<Enemy>();
+            //爆炸列表
             Bombs = new List<Bomb>();
             //初始化敌人产生的时间是游戏开始后第一秒
             lastEnemyTime = DateTime.Now.AddSeconds(1);
@@ -138,17 +171,31 @@ namespace myspaceplane
             Timer.Elapsed += Timer_Elapsed;
             Timer.Start();
         }
+
+        /// <summary>
+        /// 时钟
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Timer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
+            //停止时钟
             this.Timer.Stop();
+            //子弹回收列表
             List<Bullet> bulletsBack = new List<Bullet>();
+            //子弹A回收列表
             List<BulletA> bulletsABack = new List<BulletA>();
+            //子弹B回收列表
             List<BulletB> bulletsBBack = new List<BulletB>();
+            //敌人回收列表
             List<Enemy> enemiesBack = new List<Enemy>();
+            //爆炸回收列表
             List<Bomb> bombsBack = new List<Bomb>();
+
             //对子弹
             foreach (var bullet in Bullets.ToList())
             {
+                //子弹移动
                 bullet.Move(new Size(GameWidth, GameHeight));
                 if (bullet.Rectangle.Bottom < 0)
                 {
@@ -159,14 +206,25 @@ namespace myspaceplane
                 {
                     if (bullet.Rectangle.IntersectsWith(_enemy.Rectangle))
                     {
-                        //子弹和敌人相撞时回收子弹和敌人,产生爆炸
+                        //子弹和敌人相撞时回收子弹和敌人
                         bulletsBack.Add(bullet);
                         enemiesBack.Add(_enemy);
-                        HitEnemies[bullet] = _enemy;                      
+                        //被子弹打到的敌人进入列表
+                        HitEnemies[bullet] = _enemy;
+                        //得到分数
                         Score += 20;
                     }
                 }
             }
+            foreach (var hitBulletEnemyPair in HitEnemies)
+            {
+                //子弹打到敌人产生爆炸
+                var hitBullet = hitBulletEnemyPair.Key;
+                var hitEnemy = hitBulletEnemyPair.Value;
+                Bomb bomb = new Bomb(new Rectangle(GetBombLocation(hitEnemy), new Size(250, 250)));
+                Bombs.Add(bomb);
+            }
+
             //对子弹B
             foreach (var bulletB in BulletsB.ToList())
             {
@@ -188,7 +246,7 @@ namespace myspaceplane
                     }
                 }
             }
-            if (DateTime.Now > lastBulletBTime&&Enemies.Count!=0)
+            if (DateTime.Now > lastBulletBTime && Enemies.Count != 0)
             {
                 {
                     //得到子弹B位置
@@ -201,6 +259,7 @@ namespace myspaceplane
                 //敌人每三秒定位攻击飞机一次
                 lastBulletBTime = DateTime.Now.AddSeconds(3);
             }
+
             //对敌人
             foreach (var _enemy in Enemies.ToList())
             {
@@ -225,7 +284,35 @@ namespace myspaceplane
                     CheckGameOver(0);
                 }
             }
-            //对敌人A
+            if (DateTime.Now > lastEnemyTime)
+            {
+                //保证两秒随机生成一个不同种类的敌人
+                var kindOfEnemy = rnd.Next(1, 5);
+                switch (kindOfEnemy)
+                {
+                    case 1:
+                        _enemy = new Enemy1(new Rectangle(GetEnemyLocation(), new Size(120, 60)));
+                        Enemies.Add(_enemy);
+                        break;
+                    case 2:
+                        _enemy = new Enemy2(new Rectangle(GetEnemyLocation(), new Size(140, 50)));
+                        Enemies.Add(_enemy);
+                        break;
+                    case 3:
+                        _enemy = new Enemy3(new Rectangle(GetEnemyLocation(), new Size(110, 80)));
+                        Enemies.Add(_enemy);
+                        break;
+                    case 4:
+                        _enemy = new Enemy4(new Rectangle(GetEnemyLocation(), new Size(130, 80)));
+                        Enemies.Add(_enemy);
+                        break;
+                    default:
+                        break;
+                }
+                lastEnemyTime = DateTime.Now.AddSeconds(2);
+            }
+
+            //对敌人A和子弹A
             if (Score >= 200 && _enemyA == null)
             {
                 //得到敌人A位置
@@ -297,33 +384,7 @@ namespace myspaceplane
                     }
                 }
             }
-            //保证两秒生成一个敌人
-            if (DateTime.Now > lastEnemyTime)
-            {
-                var kindOfEnemy = rnd.Next(1, 5);
-                switch (kindOfEnemy)
-                {
-                    case 1:
-                        _enemy = new Enemy1(new Rectangle(GetEnemyLocation(), new Size(120, 60)));
-                        Enemies.Add(_enemy);                     
-                            break;
-                    case 2:
-                        _enemy = new Enemy2(new Rectangle(GetEnemyLocation(), new Size(140, 50)));
-                        Enemies.Add(_enemy);
-                        break;
-                    case 3:
-                        _enemy = new Enemy3(new Rectangle(GetEnemyLocation(), new Size(110, 80)));
-                        Enemies.Add(_enemy);
-                        break;
-                    case 4:
-                        _enemy = new Enemy4(new Rectangle(GetEnemyLocation(), new Size(130, 80)));
-                        Enemies.Add(_enemy);
-                        break;
-                    default:
-                        break;
-                }
-                lastEnemyTime = DateTime.Now.AddSeconds(2);
-            }
+
             //子弹回收
             foreach (var bulletBack in bulletsBack.ToList())
             {
@@ -338,30 +399,22 @@ namespace myspaceplane
             foreach (var bulletBBack in bulletsBBack.ToList())
             {
                 BulletsB.Remove(bulletBBack);
-            }           
+            }
             //敌人回收
             foreach (var enemyBack in enemiesBack.ToList())
             {
                 Enemies.Remove(enemyBack);
-            }
-            //子弹打到敌人产生爆炸
-            foreach (var hitBulletEnemyPair in HitEnemies)
-            {
-                var hitBullet = hitBulletEnemyPair.Key;
-                var hitEnemy = hitBulletEnemyPair.Value;
-                Bomb bomb = new Bomb(new Rectangle(GetBombLocation(hitEnemy), new Size(250, 250)));
-                Bombs.Add(bomb);
             }
             //爆炸回收
             foreach (var bombBack in bombsBack.ToList())
             {
                 Bombs.Remove(bombBack);
             }
-            //爆炸定时
+            //爆炸定时消失
             foreach (var bomb in Bombs.ToList())
             {
                 bomb.TimerTick();
-                if (bomb.IsAlive==false)
+                if (bomb.IsAlive == false)
                 {
                     bombsBack.Remove(bomb);
                 }
@@ -370,6 +423,7 @@ namespace myspaceplane
             HitEnemies.Clear();
             //通知form游戏改变了
             gameChanged();
+            //开始时钟
             this.Timer.Start();
         }
 
@@ -399,6 +453,7 @@ namespace myspaceplane
             }
             return 0;
         }
+
         /// <summary>
         /// 绘制当前游戏的场景
         /// </summary>
@@ -492,6 +547,11 @@ namespace myspaceplane
             //画到主图上
             g.DrawImage(img, new Rectangle(new Point(0, 0), size));
         }
+
+        /// <summary>
+        /// 用键盘控制飞机移动和子弹发射
+        /// </summary>
+        /// <param name="key"></param>
         public void KeyDown(string key)
         {
             if (key == "Space")
