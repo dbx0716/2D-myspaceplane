@@ -27,16 +27,22 @@ namespace myspaceplane
                     //显示游戏结束
                     MessageBox.Show($"Game Over!You lose!\n   Your score is {_game.Score}");
                     if (MessageBoxButtons.OK == 0)
-                        //重置游戏
+                    //重置游戏
+                    {
                         _game = new Game();
+                        _game.gameChanged += Game_gameChanged;
+                    }
                 }
                 if (Num == 2)
                 {
                     //显示游戏结束
                     MessageBox.Show($"Game Over!You win!\n   Your score is {_game.Score}");
                     if (MessageBoxButtons.OK == 0)
-                        //重置游戏
+                    //重置游戏
+                    {
                         _game = new Game();
+                        _game.gameChanged += Game_gameChanged;
+                    }
                 }
                 //重绘游戏区域
                 gameArea.Invalidate();

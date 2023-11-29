@@ -65,7 +65,6 @@ namespace myspaceplane
         private Point[] _bombPoints;
         //自义定时钟属性
         public System.Timers.Timer Timer { get; set; }
-        private System.Timers.Timer bombTimer { get; set; }
         //定义委托
         public delegate void GameChanged();
         //定义事件
@@ -104,7 +103,7 @@ namespace myspaceplane
                 int bulletBY = _enemy.Rectangle.Y + 90;
                 bulletB = new BulletB(new Rectangle(bulletBX, bulletBY, 20, 40));
                 return new Point(bulletBX, bulletBY);
-            }
+        }
             return Point.Empty;
         }
         private Point GetBombLocation()
@@ -136,10 +135,6 @@ namespace myspaceplane
             Timer = new System.Timers.Timer();
             Timer.Elapsed += Timer_Elapsed;
             Timer.Start();
-            bombTimer = new System.Timers.Timer();
-            bombTimer.Interval = 2000;
-            bombTimer.Elapsed += BombTimer_Elapsed;
-            bombTimer.Start();
         }
         private void Timer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
@@ -174,6 +169,7 @@ namespace myspaceplane
             //对子弹B
             foreach (var bulletB in BulletsB.ToList())
             {
+                //子弹B移动
                 bulletB.Move(new Size(GameWidth, GameHeight));
                 if (bulletB.Rectangle.Top > 700)
                 {
@@ -184,8 +180,9 @@ namespace myspaceplane
                 {
                     if (bulletB.Rectangle.IntersectsWith(_plane.Rectangle))
                     {
-                        //子弹B和飞机相撞时回收子弹B，飞机扣血
+                        //子弹B和飞机相撞时回收子弹B
                         bulletsBBack.Add(bulletB);
+                        //飞机扣血
                         _plane.DecreaseBloodLevel(10);
                     }
                 }
@@ -206,19 +203,22 @@ namespace myspaceplane
             //对敌人
             foreach (var _enemy in Enemies.ToList())
             {
+                //敌人移动
                 _enemy.Move(new Size(GameWidth, GameHeight));
                 if (_enemy.Rectangle.Top > 700)
                 {
-                    // 敌人顶部超出边界回收,并且飞机扣血
+                    // 敌人顶部超出边界回收
                     enemiesBack.Add(_enemy);
+                    //飞机扣血
                     _plane.DecreaseBloodLevel(10);
                     //检查游戏是否结束
                     CheckGameOver(0);
                 }
                 if (_enemy.Rectangle.IntersectsWith(_plane.Rectangle))
                 {
-                    // 敌人和飞机相撞回收并且飞机扣血
+                    // 敌人和飞机相撞回收
                     enemiesBack.Add(_enemy);
+                    //飞机扣血
                     _plane.DecreaseBloodLevel(10);
                     //检查游戏是否结束
                     CheckGameOver(0);
@@ -227,6 +227,7 @@ namespace myspaceplane
             //对敌人A
             if (Score >= 200 && _enemyA == null)
             {
+                //得到敌人A位置
                 _enemyA = new EnemyA(GameWidth, GameHeight);
             }
             if (_enemyA != null)
@@ -265,8 +266,9 @@ namespace myspaceplane
                     }
                     if (bulletA.Rectangle.IntersectsWith(_plane.Rectangle))
                     {
-                        //子弹A和飞机相撞时回收子弹A,飞机扣血
+                        //子弹A和飞机相撞时回收子弹A
                         bulletsABack.Add(bulletA);
+                        //飞机扣血
                         _plane.DecreaseBloodLevel(10);
                         //检查游戏是否结束
                         CheckGameOver(0);
@@ -276,8 +278,9 @@ namespace myspaceplane
                 {
                     if (bullet.Rectangle.IntersectsWith(_enemyA.Rectangle))
                     {
-                        //子弹和敌人A相撞时回收子弹,并且敌人A扣血
+                        //子弹和敌人A相撞时回收子弹
                         bulletsBack.Add(bullet);
+                        //敌人A扣血
                         _enemyA.DecreaseBloodLevelA(10);
                         //检查游戏是否结束
                         CheckGameOver(0);
@@ -286,7 +289,7 @@ namespace myspaceplane
                     {
                         if (bullet.Rectangle.IntersectsWith(bulletA.Rectangle))
                         {
-                            //子弹A和子弹相撞时回收子弹和子弹A
+                            //子弹A和子弹相撞时回收子弹和子弹A，防止子弹A继续追踪
                             bulletsBack.Add(bullet);
                             bulletsABack.Add(bulletA);
                         }
@@ -325,10 +328,12 @@ namespace myspaceplane
             {
                 Bullets.Remove(bulletBack);
             }
+            //子弹A回收
             foreach (var bulletABack in bulletsABack.ToList())
             {
                 BulletsA.Remove(bulletABack);
             }
+            //子弹B回收
             foreach (var bulletBBack in bulletsBBack.ToList())
             {
                 BulletsB.Remove(bulletBBack);
@@ -338,26 +343,22 @@ namespace myspaceplane
             {
                 Bombs.Remove(bombBack);
             }
+            //爆炸定时
+            foreach (var bomb in Bombs)
+            {
+                bomb.TimerTick();
+            }
             //敌人回收
             foreach (var enemyBack in enemiesBack.ToList())
             {
                 Enemies.Remove(enemyBack);
             }
+
             //通知form游戏改变了
             gameChanged();
             this.Timer.Start();
         }
-        private void BombTimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
-        {
-            foreach (var bomb in Bombs.ToList())
-            {
-                bomb.TimerTick();
-                if (!bomb.IsAlive)
-                {
-                    Bombs.Remove(bomb);
-                }
-            }
-        }
+
         /// <summary>
         /// 判断游戏是否结束
         /// </summary>
@@ -420,7 +421,7 @@ namespace myspaceplane
             }
             foreach (var bulletB in BulletsB.ToList())
             {
-                if (_enemy != null && GetBulletBLocation() != Point.Empty)
+                if (_enemy != null)
                 {
                     bulletB.Draw(_g);
                 }
@@ -443,17 +444,23 @@ namespace myspaceplane
             //画爆炸
             foreach (var bomb in Bombs.ToList())
             {
-                bomb.Draw(g);
+                bomb.Draw(_g);
             }
             //显示得分和提示语
+            //字体
             Font font = new Font("黑体", 20);
             Font fontword = new Font("黑体", 15);
+            //字体颜色
             Brush brush = Brushes.Black;
+            //得分
             string text = $"Scores:{Score}";
+            //提示语
             string textword1 = "一大波敌人正在来临...";
             string textword2 = "你需要击败Boss取得胜利!";
+            //位置
             PointF location = new PointF(20, 20);
             PointF locationword = new PointF(20, 60);
+            //画出得分和提示语
             _g.DrawString(text, font, brush, location);
             if (_enemyA == null)
             {
