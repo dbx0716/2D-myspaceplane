@@ -216,6 +216,15 @@ namespace myspaceplane
                     }
                 }
             }
+            if ((DateTime.Now - lastBulletTime).TotalSeconds >= 1)
+            {
+                //每秒飞机发射一颗子弹
+                Bullet bullet = new Bullet(new Rectangle(GetBulletLocation(), new Size(25, 80)));
+                //子弹产生
+                Bullets.Add(bullet);
+                // 更新上次发射子弹的时间为后面这次发射子弹的时间
+                lastBulletTime = DateTime.Now;
+            }
             foreach (var hitBulletEnemyPair in HitEnemies)
             {
                 //子弹打到敌人产生爆炸
@@ -549,23 +558,11 @@ namespace myspaceplane
         }
 
         /// <summary>
-        /// 用键盘控制飞机移动和子弹发射
+        /// 用键盘控制飞机移动
         /// </summary>
         /// <param name="key"></param>
         public void KeyDown(string key)
         {
-            if (key == "Space")
-            {
-                //按下"Space"发射子弹
-                if ((DateTime.Now - lastBulletTime).TotalSeconds >= 1)
-                {
-                    //保证一秒内只能发射一颗bullet避免卡bug
-                    Bullet bullet = new Bullet(new Rectangle(GetBulletLocation(), new Size(25, 80)));
-                    Bullets.Add(bullet);
-                    // 更新上次发射子弹的时间为后面这次发射子弹的时间
-                    lastBulletTime = DateTime.Now;
-                }
-            }
             //按"A""W""S""D"控制飞机移动
             _plane.KeyDown(key);
         }

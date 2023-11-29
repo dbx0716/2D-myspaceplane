@@ -1,12 +1,17 @@
+using System.Media;
+
 namespace myspaceplane
 {
     public partial class FormMain : Form
     {
         private bool gameIsRunning = false;
         private Game _game;
+        private SoundPlayer soundPlayer;
         public FormMain()
         {
             InitializeComponent();
+            //播放背景音乐
+            soundPlayer = new SoundPlayer(Properties.Resources.music);
         }
         private void FormMain_Load(object sender, EventArgs e)
         {
@@ -17,6 +22,10 @@ namespace myspaceplane
                 _game.gameChanged += Game_gameChanged;
             }
         }
+
+        /// <summary>
+        /// 游戏发生改变了
+        /// </summary>
         private void Game_gameChanged()
         {
             if (_game != null)
@@ -67,6 +76,8 @@ namespace myspaceplane
         }
         private void buttonstartgame_Click(object sender, EventArgs e)
         {
+            //背景音乐循环播放
+            soundPlayer.PlayLooping();
             if (!gameIsRunning)
             {
                 //重置游戏
