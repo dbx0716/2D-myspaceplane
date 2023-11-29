@@ -360,8 +360,11 @@ namespace myspaceplane
             //爆炸定时
             foreach (var bomb in Bombs.ToList())
             {
-                bomb.TimerTick();   
-                bombsBack.Remove(bomb);
+                bomb.TimerTick();
+                if (bomb.IsAlive==false)
+                {
+                    bombsBack.Remove(bomb);
+                }
             }
             //清空被打到的敌人
             HitEnemies.Clear();

@@ -9,7 +9,7 @@ namespace myspaceplane
     internal class Bomb
     {
         public Rectangle Rectangle { get; set; }
-        private int timeLeft = 100;
+        private int timeLeft = 3;
         private bool isAlive=true;
         public void TimerTick()
         {
