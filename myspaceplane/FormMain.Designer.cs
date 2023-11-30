@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             gameArea = new UserControlnoBlink();
             panelRight = new Panel();
             buttonaboutme = new Button();
@@ -38,6 +39,7 @@
             // gameArea
             // 
             gameArea.BackColor = Color.FromArgb(255, 224, 192);
+            gameArea.BackgroundImage = (Image)resources.GetObject("gameArea.BackgroundImage");
             gameArea.Dock = DockStyle.Fill;
             gameArea.Location = new Point(20, 20);
             gameArea.Name = "gameArea";
